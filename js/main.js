@@ -310,8 +310,10 @@
       e.preventDefault();
       const n = run();
       if (!n) return;
-      list = list.filter(i => i.name !== 'Rock salt tiles');
-      list.push({ name: 'Rock salt tiles', qty: `${n} tiles` });
+      /* same name as the catalogue entry, so tiles are listed only once */
+      const name = $('#carft09 .add').dataset.name;
+      list = list.filter(i => i.name !== name);
+      list.push({ name, qty: `${n} tiles` });
       save();
       $('.done', calc).hidden = false;
     });
